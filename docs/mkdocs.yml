@@ -9,6 +9,7 @@ nav:
   - Home: index.md
   - AES Standard (FIPS-197): aes.md
   - SPI Protocol: spi.md
+  - Microarchitecture: microarch.md
 
 theme:
   name: material
