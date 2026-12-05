@@ -1,4 +1,4 @@
-module minisoc_aes_invsbox (
+module minisoc_aes_sbox_inv (
    input  logic [7:0] i_data,
    output logic [7:0] o_data
 );

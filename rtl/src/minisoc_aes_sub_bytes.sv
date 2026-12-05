@@ -11,7 +11,7 @@ localparam unsigned NUM_SBOX_INST = 16;
 
 logic         gclk;
 logic [127:0] w_sbox_data;
-logic [127:0] w_inv_sbox_data;
+logic [127:0] w_sbox_inv_data;
 
 // Gated clock signal
 assign gclk = clk & i_en;
@@ -24,16 +24,16 @@ for (genvar i=NUM_SBOX_INST; i>0; i--) begin
       .o_data(w_sbox_data[(NBW_SBOX*i)-1: NBW_SBOX*(i-1)])
    );
 
-   minisoc_aes_inv_sbox uu_minisoc_aes_inv_sbox (
+   minisoc_aes_sbox_inv uu_minisoc_aes_sbox_inv (
       .i_data(i_data[(NBW_SBOX*i)-1: NBW_SBOX*(i-1)]         ),
-      .o_data(w_inv_sbox_data[(NBW_SBOX*i)-1: NBW_SBOX*(i-1)])
+      .o_data(w_sbox_inv_data[(NBW_SBOX*i)-1: NBW_SBOX*(i-1)])
    );
 
 end
 endgenerate
 
 always_ff @(posedge gclk) begin
-   o_data <= (i_inv)? w_inv_sbox_data : w_sbox_data;
+   o_data <= (i_inv)? w_sbox_inv_data : w_sbox_data;
 end
 
 endmodule
