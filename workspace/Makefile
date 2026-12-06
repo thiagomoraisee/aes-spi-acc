@@ -1,13 +1,13 @@
 # ====================================================================================== #
-# SOFTEX @ CIEXPERT 2026 (UFCG/CEEI)                                          2026.10.09 #
+# MiniSoC Project - CIExpert (Softex) / UFCG / CEEI                           2026.10.09 #
 # -------------------------------------------------------------------------------------- #
 # Script     : Makefile                                                                  #
 # Author     : Thiago M. de Oliveira <thiago.oliveira@embedded.ufcg.edu.br>              #
-# Description: Main automation for project execution. Designed to  be run from workspace #
+# Description: Main automation for project execution. Designed to be run from workspace  #
 # ====================================================================================== #
 .PHONY: doc lint compile run waves clean clean_sim
 
-BLOCKNAME = accumulator
+BLOCK_NAME = minisoc_aes_sub_bytes
 
 VLOGAN_FLAGS = -full64 \
 			   	-sverilog \
@@ -18,6 +18,14 @@ VCS_FLAGS = -full64 \
 				-timescale=1ns/1ps \
 				-debug_access+all \
 				-kdb
+
+PKG_FILES = #../rtl/pkg/$(BLOCK_NAME)_pkg.sv
+
+RTL_FILES = ../rtl/src/minisoc_aes_sbox.sv \
+				../rtl/src/minisoc_aes_sbox_inv.sv \
+				../rtl/src/minisoc_aes_sub_bytes.sv
+
+TB_FILES = ../rtl/tb/$(BLOCK_NAME)_tb.sv
 
 # Build and view documentation
 doc:
@@ -30,13 +38,13 @@ flow:
 # Check syntax:
 lint:
 	vlogan $(VLOGAN_FLAGS) \
-			 ../rtl/pkg/*.sv \
-			 ../rtl/src/*.sv \
-			 ../rtl/tb/*.sv \
+			 $(PKG_FILES) 	  \
+			 $(RTL_FILES)    \
+			 $(TB_FILES)
 
 # RTL Compile:
 compile: lint
-	vcs $(VCS_FLAGS) -top $(BLOCKNAME)_tb
+	vcs $(VCS_FLAGS) -top $(BLOCK_NAME)_tb
 
 # RTL Simulation:
 run: compile
