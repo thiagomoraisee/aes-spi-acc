@@ -1,3 +1,12 @@
+/* ==================================================================================== *
+ * MiniSoC Project - CIExpert (Softex) / UFCG / CEEI                         2026.12.06 *
+ * ------------------------------------------------------------------------------------ *
+ * Script     : minisoc_aes_sub_bytes                                                   *
+ * Author     : Thiago M. de Oliveira <thiago.oliveira@embedded.ufcg.edu.br>            *
+ * Description: AES SubBytes (direct and inverse). Instanciates 16 S-Boxes to deliver   *
+ *              128 bits each clock cycle.                                              *
+ * ==================================================================================== */
+
 module minisoc_aes_sub_bytes (
    input  logic         clk,
    input  logic         i_en,

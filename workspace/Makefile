@@ -1,5 +1,5 @@
 # ====================================================================================== #
-# SOFTEX @ CIEXPERT 2026 (UFCG/CEEI)                                          2026.10.09 #
+# MiniSoC Project - CIExpert (Softex) / UFCG / CEEI                           2026.10.09 #
 # -------------------------------------------------------------------------------------- #
 # Script     : Makefile                                                                  #
 # Author     : Thiago M. de Oliveira <thiago.oliveira@embedded.ufcg.edu.br>              #

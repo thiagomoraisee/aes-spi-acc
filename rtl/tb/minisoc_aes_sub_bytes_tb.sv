@@ -1,3 +1,11 @@
+/* ==================================================================================== *
+ * MiniSoC Project - CIExpert (Softex) / UFCG / CEEI                         2026.12.06 *
+ * ------------------------------------------------------------------------------------ *
+ * Script     : minisoc_aes_sub_bytes_tb                                                *
+ * Author     : Thiago M. de Oliveira <thiago.oliveira@embedded.ufcg.edu.br>            *
+ * Description: AES SubBytes testbench. Run RTL simulation to validate DUT.             *
+ * ==================================================================================== */
+
 module minisoc_aes_sub_bytes_tb();
 
    // Testbench parameters

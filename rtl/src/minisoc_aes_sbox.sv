@@ -1,4 +1,12 @@
-module minisoc_aes_sbox (
+/* ==================================================================================== *
+ * MiniSoC Project - CIExpert (Softex) / UFCG / CEEI                         2026.12.06 *
+ * ------------------------------------------------------------------------------------ *
+ * Script     : minisoc_aes_sbox                                                        *
+ * Author     : Thiago M. de Oliveira <thiago.oliveira@embedded.ufcg.edu.br>            *
+ * Description: 8-bit S-Box lookup table for AES SubBytes.                              *
+ * ==================================================================================== */
+
+ module minisoc_aes_sbox (
    input  logic [7:0] i_data,
    output logic [7:0] o_data
 );

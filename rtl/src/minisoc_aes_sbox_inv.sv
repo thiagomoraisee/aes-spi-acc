@@ -1,3 +1,11 @@
+/* ==================================================================================== *
+ * MiniSoC Project - CIExpert (Softex) / UFCG / CEEI                         2026.12.06 *
+ * ------------------------------------------------------------------------------------ *
+ * Script     : minisoc_aes_sbox_inv                                                    *
+ * Author     : Thiago M. de Oliveira <thiago.oliveira@embedded.ufcg.edu.br>            *
+ * Description: 8-bit inverse S-Box lookup table for AES InvSubBytes.                   *
+ * ==================================================================================== */
+
 module minisoc_aes_sbox_inv (
    input  logic [7:0] i_data,
    output logic [7:0] o_data
