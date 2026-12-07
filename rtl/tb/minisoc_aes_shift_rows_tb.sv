@@ -1,7 +1,7 @@
 /* ==================================================================================== *
  * MiniSoC Project - CIExpert (Softex) / UFCG / CEEI                         2026.12.06 *
  * ------------------------------------------------------------------------------------ *
- * Script     : minisoc_aes_sub_bytes_tb                                                *
+ * Script     : minisoc_aes_shift_rows_tb                                               *
  * Author     : Thiago M. de Oliveira <thiago.oliveira@embedded.ufcg.edu.br>            *
  * Description: AES ShiftRows testbench. Run RTL simulation to validate DUT.            *
  * ==================================================================================== */
