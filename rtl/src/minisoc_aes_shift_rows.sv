@@ -15,14 +15,21 @@ module minisoc_aes_shift_rows (
    output logic [127:0] o_data
 );
 
-logic [7:0] byte_in  [4][4];
-logic [7:0] byte_out [4][4];
+localparam unsigned BLOCK_WIDTH = 'd128;
+localparam unsigned BYTE_WIDTH  = 'd8;
+localparam unsigned NUM_ROWS    = 'd4;
+localparam unsigned NUM_COLS    = 'd4;
+
+logic [BYTE_WIDTH-1:0] byte_in  [NUM_ROWS][NUM_COLS];
+logic [BYTE_WIDTH-1:0] byte_out [NUM_ROWS][NUM_COLS];
 
 generate
-for(genvar j=0; j<4; j++) begin
-   for(genvar i=0; i<4; i++) begin
-      assign byte_in[i][j] = i_data[128-(8*(i + 4*j))-1 : 128-(8*(i + 4*j + 1)) ];
-      assign o_data[128-(8*(i + 4*j))-1 : 128-(8*(i + 4*j + 1)) ] = byte_out[i][j];
+for(genvar j=0; j<NUM_COLS; j++) begin
+   for(genvar i=0; i<NUM_ROWS; i++) begin
+      localparam unsigned MSB = BLOCK_WIDTH-(BYTE_WIDTH*(i + NUM_COLS*j));
+      localparam unsigned LSB = BLOCK_WIDTH-(BYTE_WIDTH*(i + NUM_COLS*j + 1));
+      assign byte_in[i][j] = i_data[MSB-1 : LSB];
+      assign o_data[MSB-1 : LSB] = byte_out[i][j];
    end
 end
 endgenerate
