@@ -7,7 +7,7 @@
 # ====================================================================================== #
 .PHONY: doc lint compile run waves clean clean_sim
 
-BLOCK_NAME = minisoc_aes_sub_bytes
+BLOCK_NAME = minisoc_aes_shift_rows
 
 VLOGAN_FLAGS = -full64 \
 			   	-sverilog \
@@ -21,9 +21,7 @@ VCS_FLAGS = -full64 \
 
 PKG_FILES = #../rtl/pkg/$(BLOCK_NAME)_pkg.sv
 
-RTL_FILES = ../rtl/src/minisoc_aes_sbox.sv \
-				../rtl/src/minisoc_aes_sbox_inv.sv \
-				../rtl/src/minisoc_aes_sub_bytes.sv
+RTL_FILES = ../rtl/src/minisoc_aes_shift_rows.sv \
 
 TB_FILES = ../rtl/tb/$(BLOCK_NAME)_tb.sv
 
